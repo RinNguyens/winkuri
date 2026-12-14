@@ -1,26 +1,272 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+  --font-heading: var(--font-display-face), 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-display: var(--font-display-face), 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --color-bg2: var(--w-bg2);
+  --color-surf: var(--w-surf);
+  --color-sunk: var(--w-sunk);
+  --color-line: var(--w-line);
+  --color-ink: var(--w-ink);
+  --color-ink2: var(--w-ink2);
+  --color-brand: var(--w-acc);
+  --color-brand-text: var(--w-acc-text);
+  --color-brand-ink: var(--w-acc-ink);
+  --color-sun: var(--w-sun);
+  --color-hill: var(--w-hill);
+  --color-btn: var(--w-btn);
+  --color-btn-ink: var(--w-btn-ink);
+  --color-code: var(--w-code);
+  --color-tint: var(--w-tint);
+  --color-dash: var(--w-dash);
+  --color-inv: var(--w-inv);
+  --color-inv-ink: var(--w-inv-ink);
+  --color-inv-muted: var(--w-inv-muted);
+  --color-inv-acc: var(--w-inv-acc);
+  --color-inv-line: var(--w-inv-line);
+  --color-inv-chk: var(--w-inv-chk);
+  --color-band: var(--w-band);
+  --color-band-line: var(--w-band-line);
+  --color-shelf: var(--w-shelf);
+  --color-shelf-edge: var(--w-shelf-edge);
+  --shadow-soft: var(--w-shadow);
+  --shadow-line: 0 0 0 1px var(--w-line);
+  --shadow-inv: var(--w-inv-glow);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  --w-bg: #ffffff; --w-bg2: #f8f5f1; --w-surf: #ffffff; --w-sunk: #f3efea; --w-line: #ece6df; --w-ink: #24201f; --w-ink2: #655f5b;
+  --w-acc: #ff6a3d; --w-acc-text: #c2410c; --w-acc-ink: #24201f; --w-sun: #ffc53d; --w-hill: #f5f0ea; --w-btn: #24201f; --w-btn-ink: #ffffff; --w-code: #fbf9f6;
+  --w-shadow: 0 1px 2px rgba(36,32,31,.06), 0 8px 24px -8px rgba(36,32,31,.14);
+  /* Trang Premium: nền nhạt cam, mảng đảo màu (thẻ Trọn đời), dải cuối và kệ gỗ. */
+  --w-tint: #fff4ee; --w-dash: #d9d1c9;
+  --w-inv: #24201f; --w-inv-ink: #ffffff; --w-inv-muted: #cfc7c1; --w-inv-acc: #ff8a5f; --w-inv-line: rgba(255,255,255,.12); --w-inv-chk: rgba(255,106,61,.2);
+  --w-inv-glow: 0 28px 60px -24px rgba(36,32,31,.55);
+  --w-band: #fff3ea; --w-band-line: #f7dcc9; --w-shelf: #e8c9a0; --w-shelf-edge: #c99b66;
+  --background: var(--w-bg); --foreground: var(--w-ink); --card: var(--w-surf); --card-foreground: var(--w-ink); --popover: var(--w-surf); --popover-foreground: var(--w-ink);
+  --primary: var(--w-btn); --primary-foreground: var(--w-btn-ink); --secondary: var(--w-sunk); --secondary-foreground: var(--w-ink);
+  --muted: var(--w-sunk); --muted-foreground: var(--w-ink2); --accent: var(--w-sunk); --accent-foreground: var(--w-ink);
+  --border: var(--w-line); --input: var(--w-line); --ring: var(--w-acc-text);
+  --radius: 1rem;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+  --w-bg: #131115; --w-bg2: #19161c; --w-surf: #1f1b22; --w-sunk: #17141a; --w-line: #2d2831; --w-ink: #f6f1ec; --w-ink2: #b4acb2;
+  --w-acc: #ff7a4f; --w-acc-text: #ff9470; --w-acc-ink: #1a1512; --w-sun: #ffcf5c; --w-hill: #1c1920; --w-btn: #f6f1ec; --w-btn-ink: #131115; --w-code: #1a171d;
+  --w-shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px -10px rgba(0,0,0,.6);
+  --w-tint: #2a1e1a; --w-dash: #4a434f;
+  --w-inv: #f6f1ec; --w-inv-ink: #24201f; --w-inv-muted: #5e5853; --w-inv-acc: #c2410c; --w-inv-line: #e2dad2; --w-inv-chk: #ffe3d6;
+  --w-inv-glow: 0 28px 70px -24px rgba(255,122,79,.45);
+  --w-band: #221815; --w-band-line: #3a2720; --w-shelf: #6b4a2e; --w-shelf-edge: #4a3226;
+  --background: var(--w-bg); --foreground: var(--w-ink); --card: var(--w-surf); --card-foreground: var(--w-ink); --popover: var(--w-surf); --popover-foreground: var(--w-ink);
+  --primary: var(--w-btn); --primary-foreground: var(--w-btn-ink); --secondary: var(--w-sunk); --secondary-foreground: var(--w-ink);
+  --muted: var(--w-sunk); --muted-foreground: var(--w-ink2); --accent: var(--w-sunk); --accent-foreground: var(--w-ink);
+  --border: var(--w-line); --input: var(--w-line); --ring: var(--w-acc-text);
+}
+
+/* Ghép hai tệp của mỗi họ font (xem app/[lang]/layout.tsx). */
+:root {
+  --font-display-face: var(--fd-l), var(--fd-v);
+  --font-body: var(--fb-l), var(--fb-v);
+  --font-code: var(--fc-l), var(--fc-v);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Vòng focus chung: 3px màu cam đậm (đạt 3:1 trên nền sáng lẫn tối), chỉ hiện khi dùng bàn phím. */
+  /* Chữ xuống dòng gọn: đoạn văn không bỏ một chữ lẻ ở dòng cuối, tiêu đề chia dòng đều. */
+  p, li, figcaption { text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible {
+    outline: 3px solid var(--w-acc-text);
+    outline-offset: 2px;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
   }
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- Winkuri: chuyển động và lớp dùng chung (giữ tên pk-* như bản thiết kế) ---------- */
+a:hover { color: var(--w-acc-text); }
+::selection { background: var(--w-sun); color: #24201f; }
+@keyframes pk-float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(calc(var(--r,0deg) + 4deg))}}
+@keyframes pk-bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}45%{transform:translateY(-16px) rotate(var(--r,0deg)) scale(1.03,.98)}60%{transform:translateY(0) rotate(var(--r,0deg)) scale(1.06,.93)}75%{transform:translateY(0) rotate(var(--r,0deg)) scale(1,1)}}
+@keyframes pk-wiggle{0%,100%{transform:rotate(var(--r,0deg))}25%{transform:rotate(calc(var(--r,0deg) - 7deg))}75%{transform:rotate(calc(var(--r,0deg) + 7deg))}}
+@keyframes pk-breathe{0%,100%{transform:rotate(var(--r,0deg)) scale(1,1)}50%{transform:rotate(var(--r,0deg)) scale(1.03,.97)}}
+@keyframes pk-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.06)}}
+@keyframes pk-pop{0%,8%{transform:scale(0) rotate(-8deg);opacity:0}14%,86%{transform:scale(1) rotate(0);opacity:1}92%,100%{transform:scale(0);opacity:0}}
+@keyframes pk-zz{0%{transform:translate(0,0) scale(.6);opacity:0}30%{opacity:1}100%{transform:translate(14px,-34px) scale(1.1);opacity:0}}
+@keyframes pk-marquee{to{transform:translateX(-50%)}}
+@keyframes pk-fill{0%,100%{transform:scaleX(var(--a,.3))}50%{transform:scaleX(var(--b,.8))}}
+@keyframes pk-spin{to{transform:rotate(360deg)}}
+@keyframes pk-peekbob{0%,72%,100%{translate:0 0}80%{translate:0 -18px}88%{translate:0 -11px}}
+@keyframes pk-lookaround{0%,18%{transform:translate(0,0)}24%,42%{transform:translate(-5px,2px)}48%,66%{transform:translate(5px,-2px)}72%,90%{transform:translate(1px,4px)}100%{transform:translate(0,0)}}
+@keyframes pk-dip{0%,58%,100%{transform:translateY(0)}68%,76%{transform:translateY(5px)}}
+@keyframes pk-glance{0%,20%{transform:translate(0,0)}26%,44%{transform:translate(-1.4px,.4px)}50%,68%{transform:translate(1.4px,-.4px)}74%,100%{transform:translate(0,0)}}
+.pk-blink{transform-box:fill-box;transform-origin:center;animation:pk-blink 5s infinite}
+.pk-pupil{transform:translate(calc(var(--mx,0) * 3.4px), calc(var(--my,0) * 3px))}
+.pk-lift{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.pk-lift:hover{transform:translateY(-6px) rotate(-2deg) scale(1.06)}
+.pk-peek{display:block;width:76px;height:76px;transform:translateY(34px) rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.3,1.6,.5,1);animation:pk-peekbob 5.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.pk-peek:hover{transform:translateY(2px) rotate(0deg);animation-play-state:paused}
+.pk-flink{color:inherit;text-decoration:none;display:inline-block;padding-block:3px;transition:color .2s,transform .2s}
+.pk-flink:hover{transform:translateX(3px)}
+.pk-look{animation:pk-lookaround 7s ease-in-out infinite}
+.pk-dip{animation:pk-dip 6s ease-in-out infinite}
+.pk-glance{animation:pk-glance 7s ease-in-out infinite}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+/* Giảm chuyển động: bỏ những gì tự trôi, nảy, lắc, phóng to; giữ phản hồi bằng màu, nền, viền và mờ dần.
+   Mắt vẫn nhìn theo con trỏ (do người dùng điều khiển) nhưng không tự đảo, không chớp. */
+@keyframes pk-fade{from{opacity:0}}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  /* Chuyển động tự lặp (lớp pk-*, animate-[pk-*] và animation "infinite" viết thẳng trong style): dừng ở tư thế gốc.
+     Chỉ bắt "infinite", để độ trễ hay hiệu ứng mờ dần một lần viết trong style vẫn chạy. */
+  .pk-blink,.pk-peek,.pk-look,.pk-dip,.pk-glance,[class*="animate-[pk-"],[style*="infinite"]{animation:none !important}
+  [style*="--r"][style*="infinite"]{transform:rotate(var(--r,0deg))}
+  /* Chuyển tiếp chỉ còn đổi màu, nền, viền, bóng, độ mờ; vị trí, cỡ, góc đổi ngay không trượt. */
+  *,*::before,*::after{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,opacity,box-shadow !important}
+  /* Menu thả xuống (tw-animate): chỉ mờ dần, không phóng hay trượt. */
+  [data-state]{--tw-enter-scale:1;--tw-enter-translate-x:0;--tw-enter-translate-y:0;--tw-enter-rotate:0;--tw-exit-scale:1;--tw-exit-translate-x:0;--tw-exit-translate-y:0;--tw-exit-rotate:0}
+  /* Rê chuột: không nhấc lên nữa; liên kết vẫn đổi màu. */
+  .pk-lift:hover,.pk-flink:hover{transform:none}
 }
+
+/* Nút Premium ở đầu trang: nền cam đậm, chữ trắng (tương phản 5.2:1), sao vàng; hover nhô lên, sáng viền, sao xoay. */
+a.hm-prem,a.hm-prem:hover{color:#fff}
+.hm-prem{background:#c2410c;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background-color .2s,box-shadow .25s}
+.hm-prem svg{color:#ffc53d;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.hm-prem:hover{background:#a8380a;transform:translateY(-2px);box-shadow:0 8px 18px -6px rgba(194,65,12,.6)}
+.dark .hm-prem:hover{box-shadow:0 8px 18px -6px rgba(255,122,79,.5)}
+.hm-prem:hover svg{transform:rotate(72deg) scale(1.18)}
+.hm-prem[aria-current]{box-shadow:inset 0 0 0 2px #ffc53d}
+.hm-prem[aria-current]:hover{box-shadow:inset 0 0 0 2px #ffc53d,0 8px 18px -6px rgba(194,65,12,.6)}
+.hm-prem:focus-visible{outline:2px solid #c2410c;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.hm-prem,.hm-prem svg{transition:none}.hm-prem:hover,.hm-prem:hover svg{transform:none}}
+
+/* Nút mua ở trang Premium. hm-buy (trọn đời): cùng màu nút Premium, hover sẫm lại, nhô lên, mũi tên nhích phải.
+   hm-buy2 (1 năm): hover đảo sang nền mực, chữ nền. Giảm chuyển động thì chỉ đổi màu. */
+.hm-buy,.hm-buy2{transition:transform .25s cubic-bezier(.3,1.6,.5,1),background-color .2s,color .2s,box-shadow .25s}
+.hm-buy{background:#c2410c;color:#fff}
+a.hm-buy:hover{color:#fff}
+.hm-buy svg{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.hm-buy:hover{background:#a8380a;transform:translateY(-2px);box-shadow:0 10px 22px -8px rgba(194,65,12,.6)}
+.dark .hm-buy:hover{box-shadow:0 10px 22px -8px rgba(255,122,79,.5)}
+.hm-buy:hover svg{transform:translateX(4px)}
+.hm-buy2:hover,a.hm-buy2:hover{background:var(--w-ink);color:var(--w-bg);box-shadow:0 0 0 2px var(--w-ink);transform:translateY(-2px)}
+@media (prefers-reduced-motion: reduce){.hm-buy:hover,.hm-buy2:hover,.hm-buy:hover svg{transform:none}}

@@ -1,0 +1,29 @@
+/* Trang Tài liệu: lớp riêng (tiền tố dc-, như bản thiết kế) */
+.dc-nav{display:block;padding:7px 12px;border-radius:10px;font-weight:700;font-size:14px;color:var(--w-ink2);text-decoration:none;transition:background .2s,color .2s}
+.dc-nav:hover{background:var(--w-sunk);color:var(--w-ink)}
+.dc-nav[aria-current="true"]{background:var(--w-sunk);color:var(--w-ink);font-weight:800;box-shadow:inset 3px 0 0 var(--w-acc)}
+.dc-tab{height:34px;padding:0 13px;border:0;border-radius:9px;background:transparent;color:var(--w-ink2);font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
+.dc-tab:hover{color:var(--w-ink)}
+.dc-tab[aria-selected="true"]{background:var(--w-surf);color:var(--w-ink);box-shadow:0 0 0 1px var(--w-line),0 1px 2px rgba(0,0,0,.06)}
+.dc-chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border:0;border-radius:999px;background:var(--w-surf);box-shadow:0 0 0 1px var(--w-line);color:var(--w-ink);font-weight:800;font-size:13px;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.dc-chip:hover{transform:translateY(-2px)}
+.dc-chip[aria-pressed="true"]{background:var(--w-btn);color:var(--w-btn-ink);box-shadow:none}
+.dc-tab:focus-visible,.dc-chip:focus-visible,.dc-nav:focus-visible,.dc-q:focus-visible,.dc-qs:focus-visible,.dc-copy:focus-visible{outline:3px solid var(--w-acc-text);outline-offset:2px}
+.dc-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 4px;border:0;background:transparent;color:var(--w-ink);font-family:var(--font-display);font-weight:800;font-size:18px;line-height:1.3;text-align:left;cursor:pointer}
+.dc-q svg{flex:none;transition:transform .25s}
+.dc-q[aria-expanded="true"] svg{transform:rotate(45deg)}
+.dc-qs{display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;padding:12px 4px 10px;border:0;border-radius:18px;background:var(--w-surf);box-shadow:0 0 0 1px var(--w-line);color:var(--w-ink);font-weight:800;font-size:13px;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.dc-qs:hover{transform:translateY(-3px) rotate(-2deg)}
+.dc-qs[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--w-acc)}
+@media (max-width:639px){.dc-qs{width:80px}}
+
+/* Trang trước / sau: cả thẻ bấm được, rê chuột thì nền ấm lên và mũi tên nhích theo hướng đi. */
+.dc-pager{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:20px;background:var(--w-surf);box-shadow:0 0 0 1px var(--w-line);color:var(--w-ink);text-decoration:none;transition:background .2s,box-shadow .2s}
+.dc-pager:hover{background:var(--w-bg2);box-shadow:0 0 0 1px var(--w-ink2);color:var(--w-ink)}
+.dc-pager-k{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--w-ink2)}
+.dc-pager-t{font-family:var(--font-display);font-size:19px;font-weight:800;line-height:1.2;color:var(--w-ink)}
+.dc-pager-d{font-size:14px;font-weight:600;line-height:1.45;color:var(--w-ink2)}
+.dc-pager-ic{transition:transform .25s cubic-bezier(.2,.8,.3,1)}
+.dc-pager[rel="prev"]:hover .dc-pager-ic{transform:translateX(-3px)}
+.dc-pager[rel="next"]:hover .dc-pager-ic{transform:translateX(3px)}
+.dc-find::-webkit-search-cancel-button{cursor:pointer}
