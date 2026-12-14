@@ -109,7 +109,7 @@ export function CareSection({ title, rules }: { title: string; rules: { img: str
       <div className="mt-[22px] flex flex-wrap gap-3.5">
         {rules.map((r) => (
           <div key={r.title} className="flex min-w-0 flex-[1_1_344px] items-start gap-4 rounded-[26px] bg-surf p-[22px] shadow-line">
-            <img src={r.img} alt="" className="flex-none" style={{ width: r.w, height: r.h }} />
+            <img loading="lazy" decoding="async" src={r.img} alt="" className="flex-none" style={{ width: r.w, height: r.h }} />
             <div>
               <p className="mt-1 mb-1.5 font-display text-[18px] leading-[1.25] font-extrabold text-ink">{r.title}</p>
               <p className="m-0 text-[14.5px] leading-[1.6] font-semibold text-ink2">{r.text}</p>
@@ -127,7 +127,7 @@ export function ExprGrid({ items }: { items: { id: string; img: string; label: s
     <div className="grid grid-cols-3 gap-x-1.5 gap-y-3.5 sm:grid-cols-6 lg:grid-cols-9">
       {items.map((e) => (
         <figure key={e.id} className="m-0 flex flex-col items-center gap-0.5">
-          <img className="pk-lift aspect-square w-full max-w-24" src={e.img} alt={e.alt} />
+          <img loading="lazy" decoding="async" className="pk-lift aspect-square w-full max-w-24" src={e.img} alt={e.alt} />
           <figcaption className="text-[13px] leading-[normal] font-extrabold text-ink">{e.label}</figcaption>
         </figure>
       ))}

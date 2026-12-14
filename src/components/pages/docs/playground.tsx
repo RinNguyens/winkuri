@@ -26,7 +26,7 @@ export function Playground({
       <div className="grid-cols-1 grid md:grid-cols-[280px_minmax(0,1fr)]">
         <div className="relative grid place-items-center border-b border-line bg-bg2 p-[26px] md:border-r md:border-b-0">
           <span aria-hidden="true" className="absolute size-[220px] rounded-full bg-surf opacity-80" />
-          <img src={cur.src} alt={cur.alt} width={210} height={210} className="relative size-[210px] animate-[pk-float_5s_ease-in-out_infinite]" />
+          <img loading="lazy" decoding="async" src={cur.src} alt={cur.alt} width={210} height={210} className="relative size-[210px] animate-[pk-float_5s_ease-in-out_infinite]" />
           <span className="absolute bottom-3.5 left-3.5 inline-flex h-[26px] items-center gap-1.5 rounded-full bg-surf px-2.5 text-xs font-extrabold text-ink2 shadow-line">
             <span className="size-[7px] rounded-full transition-colors" style={{ background: pt ? "#3fbf6f" : "var(--w-line)" }} />
             <span aria-live="polite">{pt ? L.on : L.off}</span>

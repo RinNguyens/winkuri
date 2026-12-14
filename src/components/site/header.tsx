@@ -20,7 +20,7 @@ export function Header({ lang, active }: { lang: Lang; active: Route }) {
       <Link href={href(lang, "home")} className="flex items-center text-ink hover:text-ink">
         <Logo height={30} />
       </Link>
-      <nav aria-label={t("Chính")} className="hidden gap-[26px] lg:flex">
+      <nav aria-label={t("Chính")} className="hidden gap-3 lg:flex xl:gap-[26px]">
         {NAV.map(([label, r]) => {
           const on = r === active;
           return (
@@ -28,7 +28,7 @@ export function Header({ lang, active }: { lang: Lang; active: Route }) {
               key={r}
               href={href(lang, r)}
               aria-current={on ? "page" : undefined}
-              className={cn("relative inline-flex h-10 items-center px-1.5 text-[15px] no-underline", on ? "font-extrabold text-ink" : "font-bold text-ink2")}
+              className={cn("relative inline-flex h-10 items-center px-1.5 text-[15px] whitespace-nowrap no-underline", on ? "font-extrabold text-ink" : "font-bold text-ink2")}
             >
               {t(label)}
               {on && <span aria-hidden="true" className="absolute inset-x-1.5 bottom-0.5 h-[3px] rounded-[3px] bg-brand" />}

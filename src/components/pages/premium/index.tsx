@@ -233,7 +233,7 @@ export function PremiumPage({ lang }: { lang: Lang }) {
                 <span className="text-[13px] font-extrabold text-brand-text">{tt(p.count)}</span>
               </div>
               <p className="mt-2 mb-0 px-1.5 text-[14.5px] leading-[1.55] font-semibold text-ink2">{tt(p.desc)}</p>
-              <Link href={href(lang, p.route)} className="mx-1.5 mt-3.5 inline-flex items-center gap-1.5 text-[14.5px] font-extrabold text-brand-text no-underline">
+              <Link href={href(lang, p.route)} className="mx-1.5 mt-2 inline-flex min-h-9 items-center gap-1.5 text-[14.5px] font-extrabold text-brand-text no-underline">
                 {tt(p.link)}
                 <ArrowRight className="size-[15px]" strokeWidth={2.4} aria-hidden="true" />
               </Link>

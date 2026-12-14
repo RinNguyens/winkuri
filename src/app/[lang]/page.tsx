@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/site/page-shell";
 import { HomePage } from "@/components/pages/home";
-import type { Lang } from "@/i18n";
+import { alternatesFor, type Lang } from "@/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
-  return { title: { absolute: lang === "en" ? "Winkuri · Home" : "Winkuri · Trang chủ" } };
+  return { title: { absolute: lang === "en" ? "Winkuri · Home" : "Winkuri · Trang chủ" }, alternates: alternatesFor(lang, "home") };
 }
 
 export default async function Page({ params }: PageProps<"/[lang]">) {

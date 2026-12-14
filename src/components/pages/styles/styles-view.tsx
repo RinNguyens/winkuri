@@ -160,7 +160,7 @@ export function StylesView({ L, names, hero, packs, note }: {
           {packs.map((p, i) => (
             <button key={p.id} type="button" className="sy-tab" aria-pressed={pk === i} onClick={() => setPk(i)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className={p.rim ? "sy-rim" : undefined} src={p.cover} alt="" />{p.name}
+              <img loading="lazy" decoding="async" className={p.rim ? "sy-rim" : undefined} src={p.cover} alt="" />{p.name}
             </button>
           ))}
         </div>
@@ -188,7 +188,7 @@ export function StylesView({ L, names, hero, packs, note }: {
             {Q.faces.map((f) => (
               <figure key={f.src} className="sy-card">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className={Q.rim ? "sy-rim" : undefined} src={f.src} alt={f.alt} />
+                <img loading="lazy" decoding="async" className={Q.rim ? "sy-rim" : undefined} src={f.src} alt={f.alt} />
                 <figcaption className="text-center">
                   <span className="block text-sm leading-[1.25] font-extrabold text-ink">{f.kind}</span>
                   <span className="block text-[12.5px] leading-[1.3] font-semibold text-ink2">{f.ex}</span>

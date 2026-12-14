@@ -115,12 +115,12 @@ export function AnimePage({ lang }: { lang: Lang }) {
           {PAIRS.map((p) => (
             <figure key={p.name} className="m-0 flex flex-col items-center gap-1.5 rounded-[22px] bg-bg2 px-2 pt-3.5 pb-3">
               <div className="flex items-center gap-0.5">
-                <img src={p.flat} alt={`${p.name}, ${t("nét Winkuri", "Winkuri line")}`} className="size-[84px] sm:size-[104px]" />
+                <img loading="lazy" decoding="async" src={p.flat} alt={`${p.name}, ${t("nét Winkuri", "Winkuri line")}`} className="size-[84px] sm:size-[104px]" />
                 <svg aria-hidden="true" width="40" height="18" viewBox="0 0 34 18" fill="none" stroke="var(--w-acc)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="flex-none">
                   <path d="M3 9h26" />
                   <path d="M23 3l6 6-6 6" />
                 </svg>
-                <img className="pk-lift size-[104px] sm:size-32" src={p.anime} alt={`${p.name}, ${t("nét anime", "anime line")}`} />
+                <img loading="lazy" decoding="async" className="pk-lift size-[104px] sm:size-32" src={p.anime} alt={`${p.name}, ${t("nét anime", "anime line")}`} />
               </div>
               <figcaption className="font-display text-[15px] leading-[normal] font-extrabold text-ink">{p.name}</figcaption>
             </figure>
@@ -202,7 +202,7 @@ export function AnimePage({ lang }: { lang: Lang }) {
       {/* Màn rộng: đúng bố cục của bảng, lớp 1180px đặt giữa khung. */}
       <div className="an-tone relative mt-6 hidden h-[420px] w-full overflow-hidden rounded-[32px] shadow-line lg:block">
         <div className="absolute top-0 left-1/2 h-[420px] w-[1180px] -translate-x-1/2">
-          <img src={IMG.a01} alt={hikariAlt} className="absolute" style={{ left: IX, top: TOP, width: SZ, height: SZ }} />
+          <img loading="lazy" decoding="async" src={IMG.a01} alt={hikariAlt} className="absolute" style={{ left: IX, top: TOP, width: SZ, height: SZ }} />
           <svg aria-hidden="true" width={W} height={420} className="absolute inset-0" fill="none" stroke="var(--w-acc)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             {items.map((it) => (
               <path key={it.title} d={it.path} />
@@ -221,7 +221,7 @@ export function AnimePage({ lang }: { lang: Lang }) {
       </div>
       {/* Màn hẹp: ảnh ở trên, chú thích xếp thành lưới. */}
       <div className="an-tone mt-6 rounded-[32px] px-5 pt-6 pb-7 shadow-line lg:hidden">
-        <img src={IMG.a01} alt={hikariAlt} className="mx-auto block aspect-square w-full max-w-[280px]" />
+        <img loading="lazy" decoding="async" src={IMG.a01} alt={hikariAlt} className="mx-auto block aspect-square w-full max-w-[280px]" />
         <div className="grid-cols-1 mt-5 grid gap-4 sm:grid-cols-2">
           {[...items].sort((a, b) => a.ly - b.ly).map((it) => (
             <div key={it.title} className="flex items-start gap-3">

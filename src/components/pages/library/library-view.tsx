@@ -165,7 +165,7 @@ export function LibraryView({ L, items, sets, groups, stickers, empty }: {
           >
             {groups.map((x) => (
               <button key={x.g} type="button" className="lb-chip" aria-pressed={g === x.g} onClick={() => { setG(x.g); setN(PAGE); }}>
-                {x.label}<span className="font-mono text-[11.5px] font-medium opacity-70">{x.n}</span>
+                {x.label}<span className="font-mono text-[11.5px] font-medium">{x.n}</span>
               </button>
             ))}
           </div>
@@ -196,7 +196,7 @@ export function LibraryView({ L, items, sets, groups, stickers, empty }: {
           {list.length === 0 && (
             <div className="flex flex-col items-center gap-2.5 pt-[70px] pb-[90px] text-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={empty} alt="" className="size-[120px]" />
+              <img loading="lazy" decoding="async" src={empty} alt="" className="size-[120px]" />
               <p className="m-0 font-display text-[22px] font-extrabold text-ink">{L.empty.replace("{{q}}", q)}</p>
               <p className="m-0 text-[14.5px] font-semibold text-ink2">{L.emptySub}</p>
             </div>
@@ -303,7 +303,7 @@ export function LibraryView({ L, items, sets, groups, stickers, empty }: {
             {sets.map((x) => (
               <button key={x.id} type="button" className="lb-tab" aria-pressed={setId === x.id} onClick={() => setSetId(x.id)}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={x.faces[0].src} alt="" className="size-[46px] rounded-[14px] bg-bg2" />
+                <img loading="lazy" decoding="async" src={x.faces[0].src} alt="" className="size-[46px] rounded-[14px] bg-bg2" />
                 <span className="flex flex-col gap-0.5">
                   <span className="text-[15px] font-extrabold">{x.name}</span>
                   <span className="text-xs font-semibold opacity-75"><span>{x.tag}</span> · {x.faces.length}</span>

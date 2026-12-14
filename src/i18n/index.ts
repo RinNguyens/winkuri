@@ -48,3 +48,11 @@ export function href(lang: Lang, route: Route, hash = ""): string {
   const base = lang === "vi" ? p : p === "/" ? "/en" : `/en${p}`;
   return base + hash;
 }
+
+/** Canonical và hreflang của một trang: mỗi trang trỏ tới chính nó ở hai ngôn ngữ (không phải trang chủ). */
+export function alternatesFor(lang: string, route: Route) {
+  return {
+    canonical: href(lang === "en" ? "en" : "vi", route),
+    languages: { vi: href("vi", route), en: href("en", route), "x-default": href("vi", route) },
+  };
+}

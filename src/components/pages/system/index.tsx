@@ -229,7 +229,7 @@ function Shape({ t }: { t: T }) {
           {RAD.map(([r, u, k]) => (
             <div key={r} className="flex flex-col items-center gap-2.5">
               <span className="grid size-[112px] place-items-center bg-surf shadow-[var(--w-shadow),0_0_0_1px_var(--w-line)]" style={{ borderRadius: r }}>
-                <img src={img(k)} alt="" className="size-16" />
+                <img loading="lazy" decoding="async" src={img(k)} alt="" className="size-16" />
               </span>
               <code className="font-mono text-[12.5px] font-medium text-ink">{r}</code>
               <span className="text-[12.5px] font-semibold text-ink2">{t(u)}</span>
@@ -340,7 +340,7 @@ function MotionSec({ t }: { t: T }) {
             <span className="block text-sm font-extrabold text-ink">{t(n)}</span>
             <code className="font-mono text-[11.5px] font-medium text-ink2">{c}</code>
             <div className="ds-track relative mt-2 h-[30px] rounded-full bg-sunk">
-              <img src={img("catHappy")} alt="" className="absolute top-0.5 left-[3px] size-[26px]" style={{ animation: `ds-ease 2.2s ${c} infinite alternate` }} />
+              <img loading="lazy" decoding="async" src={img("catHappy")} alt="" className="absolute top-0.5 left-[3px] size-[26px]" style={{ animation: `ds-ease 2.2s ${c} infinite alternate` }} />
             </div>
           </div>
         </div>
@@ -375,10 +375,10 @@ function Faces({ t }: { t: T }) {
     return <div className="flex flex-col gap-3 rounded-[28px] bg-surf p-[18px] shadow-line sm:flex-row">{box(ok, good, a, false)}{box(no, bad, b, true)}</div>;
   };
   // Ví dụ "không nên": mặt nhốt trong vòng tròn, và mặt bị nghiêng 3D, bóng kính.
-  const framed = <span className="grid size-[116px] place-items-center rounded-full bg-brand"><img src={img("huHappy")} alt="" className="size-[84px]" /></span>;
+  const framed = <span className="grid size-[116px] place-items-center rounded-full bg-brand"><img loading="lazy" decoding="async" src={img("huHappy")} alt="" className="size-[84px]" /></span>;
   const glossy = (
     <span className="relative inline-block size-[100px] [transform:perspective(300px)_rotateY(24deg)_rotateX(8deg)]">
-      <img src={img("catHappy")} alt="" className="size-[100px] [filter:saturate(1.4)_contrast(1.15)]" />
+      <img loading="lazy" decoding="async" src={img("catHappy")} alt="" className="size-[100px] [filter:saturate(1.4)_contrast(1.15)]" />
       <span className="absolute inset-[8px_22px_46px_14px] rounded-full bg-[radial-gradient(circle_at_40%_30%,rgba(255,255,255,.85),rgba(255,255,255,0)_70%)]" />
     </span>
   );

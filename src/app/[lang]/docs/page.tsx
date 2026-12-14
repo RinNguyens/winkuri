@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/site/page-shell";
 import { DocsPage } from "@/components/pages/docs";
-import type { Lang } from "@/i18n";
+import { alternatesFor, type Lang } from "@/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/docs">): Promise<Metadata> {
   const { lang } = await params;
-  return { title: lang === "en" ? "Docs" : "Tài liệu" };
+  return { title: lang === "en" ? "Docs" : "Tài liệu", alternates: alternatesFor(lang, "docs") };
 }
 
 export default async function Page({ params }: PageProps<"/[lang]/docs">) {

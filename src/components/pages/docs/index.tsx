@@ -30,8 +30,8 @@ function Sec({ id, title, eyebrow, children }: { id: string; title: string; eyeb
 function Callout({ kind, title, text, t }: { kind: "tip" | "note"; title: string; text: string; t: T }) {
   const tip = kind === "tip";
   return (
-    <div className={cn("my-5 flex gap-3.5 rounded-[18px] bg-bg2 px-[18px] py-4", tip ? "shadow-[inset_4px_0_0_var(--w-acc)]" : "shadow-[inset_4px_0_0_#4aa8ff]")}>
-      <img src={tip ? HU.wink : HU.thinking} alt="" width={46} height={46} className="size-[46px] flex-none" />
+    <div className={cn("my-5 flex gap-3.5 rounded-[18px] px-[18px] py-4", tip ? "bg-[color-mix(in_oklab,var(--w-acc)_11%,var(--w-bg2))]" : "bg-[color-mix(in_oklab,#4aa8ff_12%,var(--w-bg2))]")}>
+      <img loading="lazy" decoding="async" src={tip ? HU.wink : HU.thinking} alt="" width={46} height={46} className="size-[46px] flex-none" />
       <div>
         <p className="m-0 text-sm font-extrabold text-ink">{t(`${tip ? "Mẹo" : "Lưu ý"} · ${title}`)}</p>
         <p className="mt-1 mb-0 text-[14.5px] leading-[1.6] font-semibold text-ink2">{t(text)}</p>
@@ -200,7 +200,7 @@ export function DocsPage({ lang }: { lang: Lang }) {
               <CodeBlock copyLabel={copy} tabs={FW.map(([name, label, toks]) => ({ name, label, toks }))} />
               <div className="flex flex-col items-center justify-center gap-2 rounded-[20px] bg-bg2 p-[18px] shadow-line">
                 <span className="self-start text-[12.5px] font-extrabold text-ink2">{t("Kết quả")}</span>
-                <img src={IMG.chibiHappy} alt={t("Mochi nét chibi, đang vui")} width={150} height={150} className="size-[150px] animate-[pk-float_5s_ease-in-out_infinite]" />
+                <img loading="lazy" decoding="async" src={IMG.chibiHappy} alt={t("Mochi nét chibi, đang vui")} width={150} height={150} className="size-[150px] animate-[pk-float_5s_ease-in-out_infinite]" />
                 <span className="font-display text-[15px] font-extrabold text-ink">Mochi · chibi</span>
               </div>
             </div>
@@ -227,7 +227,7 @@ export function DocsPage({ lang }: { lang: Lang }) {
             <div className="grid-cols-1 grid gap-3 sm:grid-cols-3">
               {arts.map(([img, c, d]) => (
                 <div key={c} className="flex items-center gap-3 rounded-[18px] bg-surf p-3.5 shadow-line">
-                  <img src={img} alt="" width={58} height={58} className="size-[58px] flex-none" />
+                  <img loading="lazy" decoding="async" src={img} alt="" width={58} height={58} className="size-[58px] flex-none" />
                   <span className="flex flex-col gap-[3px]">
                     <code className="font-mono text-[13px] font-medium text-brand-text">{c}</code>
                     <span className="text-[13px] leading-[1.4] font-semibold text-ink2">{t(d)}</span>
@@ -240,7 +240,7 @@ export function DocsPage({ lang }: { lang: Lang }) {
               <div className="grid grid-cols-5 gap-x-1 gap-y-3 sm:grid-cols-10 sm:gap-y-1">
                 {SPECIES.map(([k, img]) => (
                   <figure key={k} className="m-0 flex flex-col items-center gap-1">
-                    <img className="pk-lift size-[52px] sm:size-16" src={img} alt="" width={64} height={64} />
+                    <img loading="lazy" decoding="async" className="pk-lift size-[52px] sm:size-16" src={img} alt="" width={64} height={64} />
                     <figcaption className="font-mono text-xs font-medium text-ink2">{k}</figcaption>
                   </figure>
                 ))}
@@ -255,7 +255,7 @@ export function DocsPage({ lang }: { lang: Lang }) {
             <div className="grid grid-cols-[repeat(auto-fill,minmax(132px,1fr))] gap-2">
               {ORDER.map((e) => (
                 <div key={e} className="flex items-center gap-2 rounded-[14px] bg-surf py-1.5 pr-2.5 pl-1.5 shadow-line">
-                  <img src={HU[e]} alt="" width={34} height={34} className="size-[34px] flex-none" />
+                  <img loading="lazy" decoding="async" src={HU[e]} alt="" width={34} height={34} className="size-[34px] flex-none" />
                   <code className="font-mono text-[12.5px] font-medium text-ink">{e}</code>
                 </div>
               ))}
@@ -270,7 +270,7 @@ export function DocsPage({ lang }: { lang: Lang }) {
             <div className="grid-cols-1 grid items-stretch gap-3.5 sm:grid-cols-[minmax(0,1fr)_200px]">
               <CodeBlock label="server.ts" copyLabel={copy} tabs={[{ toks: SERVER }]} />
               <div className="grid place-items-center rounded-[20px] bg-bg2 py-4 shadow-line sm:py-0">
-                <img src={IMG.dogBlep} alt={t("Ảnh SVG tĩnh của chú chó Bơ đang lè lưỡi")} width={140} height={140} className="size-[140px]" />
+                <img loading="lazy" decoding="async" src={IMG.dogBlep} alt={t("Ảnh SVG tĩnh của chú chó Bơ đang lè lưỡi")} width={140} height={140} className="size-[140px]" />
               </div>
             </div>
             <Callout t={t} kind="note" title="chuyển động" text="Ảnh tĩnh không chớp mắt hay nhìn theo con trỏ. Dùng nó ở nơi không chạy được JavaScript, còn trên trang web thì dùng Face." />
@@ -319,7 +319,7 @@ export function DocsPage({ lang }: { lang: Lang }) {
               <GithubIcon />{t("Thảo luận")}
             </a>
           </div>
-          <a href={gh} className="mt-3.5 block text-[12.5px] font-bold text-ink2 no-underline">{t("Sửa trang này trên GitHub →")}</a>
+          <a href={gh} className="mt-2 block py-1.5 text-[12.5px] font-bold text-ink2 no-underline">{t("Sửa trang này trên GitHub →")}</a>
         </aside>
       </div>
     </div>

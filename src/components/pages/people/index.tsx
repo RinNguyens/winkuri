@@ -86,7 +86,7 @@ export function PeoplePage({ lang }: { lang: Lang }) {
             <div key={a.id} className="contents">
               {i > 0 && arrow}
               <figure className="m-0 flex flex-col items-center gap-2">
-                <img className="pk-lift size-[120px] sm:size-[150px]" src={a.img} alt={`Hạnh, ${ageL[a.id].toLowerCase()}`} />
+                <img loading="lazy" decoding="async" className="pk-lift size-[120px] sm:size-[150px]" src={a.img} alt={`Hạnh, ${ageL[a.id].toLowerCase()}`} />
                 <figcaption className="font-display text-[17px] leading-[normal] font-extrabold text-ink">{ageL[a.id]}</figcaption>
                 <code className="rounded-lg bg-code px-[9px] py-[3px] font-mono text-xs leading-[normal] font-medium text-brand-text shadow-line">age=&quot;{a.id}&quot;</code>
               </figure>
@@ -137,7 +137,7 @@ export function PeoplePage({ lang }: { lang: Lang }) {
               {h.isNew && (
                 <span className="absolute top-1.5 right-1.5 rounded-full bg-sun px-[7px] py-0.5 text-xs leading-[normal] font-extrabold tracking-[.02em] text-[#24201f]">{t("mới", "new")}</span>
               )}
-              <img className="pk-lift size-20" src={h.img} alt="" />
+              <img loading="lazy" decoding="async" className="pk-lift size-20" src={h.img} alt="" />
               <figcaption className="text-[13px] leading-[normal] font-extrabold text-ink">{tt(h.label)}</figcaption>
               <code className="font-mono text-[11px] leading-[normal] font-medium text-ink2">{h.id}</code>
             </figure>
@@ -147,7 +147,7 @@ export function PeoplePage({ lang }: { lang: Lang }) {
         <div className="grid grid-cols-5 gap-x-0.5 gap-y-4 sm:grid-cols-7 lg:grid-cols-14">
           {SKINS.map((s) => (
             <figure key={s.hex} className="m-0 flex min-w-0 flex-col items-center gap-2">
-              <img className="pk-lift aspect-square w-full max-w-[74px]" src={s.img} alt="" />
+              <img loading="lazy" decoding="async" className="pk-lift aspect-square w-full max-w-[74px]" src={s.img} alt="" />
               <span aria-hidden="true" className="size-[22px] rounded-full shadow-line" style={{ background: s.hex }} />
               <code className="font-mono text-[11.5px] leading-[normal] font-medium text-ink2">{s.hex}</code>
             </figure>
@@ -157,14 +157,14 @@ export function PeoplePage({ lang }: { lang: Lang }) {
         <div className={tileGrid}>
           {ACCS.map((a) => (
             <figure key={a.id} className={tile}>
-              <img className="pk-lift size-20" src={a.img} alt="" />
+              <img loading="lazy" decoding="async" className="pk-lift size-20" src={a.img} alt="" />
               <figcaption className="text-[13px] leading-[normal] font-extrabold text-ink">{tt(a.label)}</figcaption>
               <code className="font-mono text-[11px] leading-[normal] font-medium text-ink2">{a.id}</code>
             </figure>
           ))}
         </div>
         <div className="mt-[30px] flex flex-wrap items-center gap-[22px]">
-          <img src={IMG.p23} alt={t("Bà Năm, tóc uốn bạc, kính tròn", "Bà Năm, silver perm, round glasses")} className="size-24" style={{ animation: "pk-float 5s ease-in-out infinite" }} />
+          <img loading="lazy" decoding="async" src={IMG.p23} alt={t("Bà Năm, tóc uốn bạc, kính tròn", "Bà Năm, silver perm, round glasses")} className="size-24" style={{ animation: "pk-float 5s ease-in-out infinite" }} />
           <div className="min-w-0 flex-[1_1_560px] overflow-x-auto rounded-[18px] bg-code px-5 py-[18px] shadow-line">
             <code className="block font-mono text-sm leading-[1.8] font-medium whitespace-nowrap text-ink">
               <Kw>&lt;Face</Kw> name=<Str>Bà Năm</Str> age=<Str>elder</Str> hair=<Str>perm</Str>

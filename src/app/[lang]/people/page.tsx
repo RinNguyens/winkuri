@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/site/page-shell";
 import { PeoplePage } from "@/components/pages/people";
-import type { Lang } from "@/i18n";
+import { alternatesFor, type Lang } from "@/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/people">): Promise<Metadata> {
   const { lang } = await params;
-  return { title: lang === "en" ? "People" : "Mọi người" };
+  return { title: lang === "en" ? "People" : "Mọi người", alternates: alternatesFor(lang, "people") };
 }
 
 export default async function Page({ params }: PageProps<"/[lang]/people">) {

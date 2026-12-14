@@ -46,7 +46,7 @@ export function Footer({ lang }: { lang: Lang }) {
           {cols.map(([title, items]) => (
             <div key={title}>
               <p className="mb-4 text-[12.5px] font-extrabold tracking-[.08em] text-ink2 uppercase">{t(title)}</p>
-              <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[15px] font-bold">
+              <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-[15px] font-bold">
                 {items.map(([label, to]) => (
                   <li key={label}>
                     {to.startsWith("http")

@@ -70,7 +70,6 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     description: en
       ? "Living SVG faces for people and animals: they follow your cursor, blink and react."
       : "Khuôn mặt SVG sống cho người và động vật: nhìn theo con trỏ, chớp mắt và phản ứng theo cảm xúc.",
-    alternates: { languages: { vi: "/", en: "/en" } },
   };
 }
 

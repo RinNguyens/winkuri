@@ -113,7 +113,7 @@ export function ChibiPage({ lang }: { lang: Lang }) {
                   <div key={a.id} className="contents">
                     {i > 0 && arrow}
                     <figure className="m-0 flex flex-col items-center gap-1">
-                      <img
+                      <img loading="lazy" decoding="async"
                         className="pk-lift"
                         src={r[a.id]}
                         alt={`${r.name}, ${t(`nét ${a.label}`, `${a.label} line`)}`}
@@ -157,7 +157,7 @@ export function ChibiPage({ lang }: { lang: Lang }) {
             <span className="absolute -left-16 font-display text-sm leading-[normal] font-extrabold text-ink" style={{ top: Math.round(HD + (FH - HD) / 2 - 14) }}>
               {t("Thân", "Body")}
             </span>
-            <img src={IMG["b-c01"]} alt={t("Mochi toàn thân, đầu to hơn thân", "Mochi, full body, head bigger than the body")} className="absolute top-0 left-[30px]" style={{ width: FW, height: Math.round(FH) }} />
+            <img loading="lazy" decoding="async" src={IMG["b-c01"]} alt={t("Mochi toàn thân, đầu to hơn thân", "Mochi, full body, head bigger than the body")} className="absolute top-0 left-[30px]" style={{ width: FW, height: Math.round(FH) }} />
           </div>
         </ScaleBox>
         <div className="grid min-w-0 flex-[1_1_380px] gap-[22px]">
@@ -182,7 +182,7 @@ export function ChibiPage({ lang }: { lang: Lang }) {
       <div className="mt-6 grid grid-cols-2 gap-3.5 md:grid-cols-4">
         {POSES.map((p) => (
           <figure key={p.id} className="m-0 flex min-w-0 flex-col items-center gap-1.5 rounded-3xl bg-bg2 px-2 pt-[18px] pb-3.5">
-            <img className="pk-lift h-auto w-full max-w-[150px]" src={p.img} alt={`Mochi, ${tt(p.label).toLowerCase()}`} style={{ aspectRatio: "224 / 292" }} />
+            <img loading="lazy" decoding="async" className="pk-lift h-auto w-full max-w-[150px]" src={p.img} alt={`Mochi, ${tt(p.label).toLowerCase()}`} style={{ aspectRatio: "224 / 292" }} />
             <figcaption className="font-display text-base leading-[normal] font-extrabold text-ink">{tt(p.label)}</figcaption>
           </figure>
         ))}
