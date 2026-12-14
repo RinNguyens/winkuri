@@ -1,0 +1,5 @@
+/* Trang Anime: lưới chấm (screentone) và vạch tốc độ của khung truyện. */
+.an-tone { background: radial-gradient(rgba(36,32,31,.13) 1.2px, transparent 1.6px) 0 0 / 9px 9px, var(--w-bg2); }
+.an-speed { background: repeating-conic-gradient(from 0deg at 50% 55%, rgba(36,32,31,.07) 0deg 2.2deg, transparent 2.2deg 7deg), var(--w-surf); }
+.dark .an-tone { background: radial-gradient(rgba(255,255,255,.10) 1.2px, transparent 1.6px) 0 0 / 9px 9px, var(--w-bg2); }
+.dark .an-speed { background: repeating-conic-gradient(from 0deg at 50% 55%, rgba(255,255,255,.07) 0deg 2.2deg, transparent 2.2deg 7deg), var(--w-surf); }
