@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { href, makeT, type Lang, type T } from "@/i18n";
 import { GithubIcon } from "@/components/site/icons";
+import { GITHUB_CHANGELOG, GITHUB_ISSUES, githubSource } from "@/lib/links";
 import { cn } from "@/lib/utils";
 import { CodeBlock, type Tok } from "./code";
 import { Playground } from "./playground";
@@ -137,7 +138,6 @@ export function DocsPage({ lang }: { lang: Lang }) {
     ["Người dùng tắt chuyển động thì sao?", "Winkuri tôn trọng prefers-reduced-motion: mắt vẫn đổi hướng nhưng không chớp, không nảy, không lây cảm xúc."],
   ];
   const onPage: [string, string][] = [["install", "Cài đặt"], ["usage", "Dùng nhanh"], ["play", "Sân thử"], ["props", "Tuỳ chọn"], ["faq", "Hỏi đáp"]];
-  const gh = "https://github.com";
 
   return (
     <div className="border-t border-line">
@@ -153,7 +153,7 @@ export function DocsPage({ lang }: { lang: Lang }) {
               <p className={LABEL}>{t("Liên kết")}</p>
               <Link className="dc-nav" href={href(lang, "library")}>{t("Thư viện")}</Link>
               <Link className="dc-nav" href={href(lang, "styles")}>{t("Phong cách")}</Link>
-              <a className="dc-nav" href={gh}>{t("Nhật ký thay đổi")}</a>
+              <a className="dc-nav" href={GITHUB_CHANGELOG}>{t("Nhật ký thay đổi")}</a>
               <div className="mt-[22px] flex items-center gap-2 rounded-xl px-3 py-2.5 text-[12.5px] font-semibold text-ink2 shadow-line">
                 <span className="size-2 rounded-full bg-[#3fbf6f]" />
                 {t("Phiên bản")} <code className="font-mono text-xs font-medium text-ink">2.4.0</code>
@@ -315,11 +315,11 @@ export function DocsPage({ lang }: { lang: Lang }) {
             <img src={IMG.catCurious} alt="" width={76} height={76} className="mx-auto size-[76px] animate-[pk-float_5s_ease-in-out_infinite]" />
             <p className="mt-1.5 mb-0 font-display text-[15px] font-extrabold text-ink">{t("Kẹt ở đâu?")}</p>
             <p className="mt-1 mb-2.5 text-[12.5px] leading-[1.5] font-semibold text-ink2">{t("Hỏi trên GitHub, cả nhóm thường trả lời trong ngày.")}</p>
-            <a href={gh} className="inline-flex h-[34px] items-center gap-1.5 rounded-full bg-surf px-3.5 text-[12.5px] font-extrabold text-ink no-underline shadow-line">
+            <a href={GITHUB_ISSUES} className="inline-flex h-[34px] items-center gap-1.5 rounded-full bg-surf px-3.5 text-[12.5px] font-extrabold text-ink no-underline shadow-line">
               <GithubIcon />{t("Thảo luận")}
             </a>
           </div>
-          <a href={gh} className="mt-2 block py-1.5 text-[12.5px] font-bold text-ink2 no-underline">{t("Sửa trang này trên GitHub →")}</a>
+          <a href={githubSource("src/components/pages/docs/index.tsx")} className="mt-2 block py-1.5 text-[12.5px] font-bold text-ink2 no-underline">{t("Sửa trang này trên GitHub →")}</a>
         </aside>
       </div>
     </div>

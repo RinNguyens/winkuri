@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Clapperboard, Clock, Gift, BriefcaseBusiness } from "lucide-react";
 import { href, makeT, type Lang } from "@/i18n";
 import { face } from "@/lib/faces";
+import { GITHUB_NEW_ISSUE } from "@/lib/links";
 import { cn } from "@/lib/utils";
 import { SparkleIcon } from "@/components/site/icons";
 import { Eyebrow, H2, PANEL, Section, type Pair } from "../people/shared/ui";
@@ -289,7 +290,9 @@ export function PremiumPage({ lang }: { lang: Lang }) {
       <Section id="faq" className="pt-[100px]">
         <H2>{t("Hỏi nhanh, đáp gọn", "Quick answers")}</H2>
         <p className="mt-2.5 mb-0 text-[15.5px] leading-[1.6] font-semibold text-ink2">
-          {t("Chưa thấy câu của bạn? Mở một issue trên GitHub, bọn mình trả lời ở đó.", "Question not here? Open an issue on GitHub and we will answer there.")}
+          {t("Chưa thấy câu của bạn? ", "Question not here? ")}
+          <a href={GITHUB_NEW_ISSUE} className="font-extrabold text-brand-text underline decoration-2 underline-offset-[3px]">{t("Mở một issue trên GitHub", "Open an issue on GitHub")}</a>
+          {t(", bọn mình trả lời ở đó.", " and we will answer there.")}
         </p>
         {!POLICY_FINAL && (
           <p className="mt-2 mb-0 text-[14.5px] leading-[1.6] font-bold text-brand-text">

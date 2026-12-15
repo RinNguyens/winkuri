@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Menu } from "lucide-react";
 import { href, makeT, type Lang, type Route } from "@/i18n";
+import { GITHUB } from "@/lib/links";
 import { cn } from "@/lib/utils";
 import { GithubIcon, Logo, SparkleIcon } from "./icons";
 import { ThemeToggle } from "./theme";
@@ -53,7 +54,7 @@ export function Header({ lang, active }: { lang: Lang; active: Route }) {
           {other.toUpperCase()}
         </Link>
         <a
-          href="https://github.com"
+          href={GITHUB}
           className="hidden h-[38px] items-center gap-2 rounded-full bg-surf px-3.5 text-sm font-bold text-ink no-underline shadow-[0_0_0_1px_var(--w-line),0_1px_2px_rgba(0,0,0,.05)] sm:inline-flex"
         >
           <GithubIcon />GitHub

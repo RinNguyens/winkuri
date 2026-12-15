@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { href, makeT, type Lang, type Route } from "@/i18n";
 import { face } from "@/lib/faces";
+import { GITHUB, GITHUB_CHANGELOG, GITHUB_ISSUES } from "@/lib/links";
 import { Logo } from "./icons";
 import { NpmPill } from "./npm-pill";
 
@@ -17,7 +18,7 @@ export function Footer({ lang }: { lang: Lang }) {
   const cols: [string, [string, Route | string][]][] = [
     ["Nhân vật", [["Mọi người", "people"], ["Anime", "anime"], ["Chibi", "chibi"], ["Phong cách", "styles"]]],
     ["Thư viện", [["Bắt đầu", "docs"], ["Tham số", "library"], ["Premium", "premium"]]],
-    ["Cộng đồng", [["GitHub", "https://github.com"], ["Báo lỗi", "https://github.com"], ["Nhật ký thay đổi", "https://github.com"]]],
+    ["Cộng đồng", [["GitHub", GITHUB], ["Báo lỗi", GITHUB_ISSUES], ["Nhật ký thay đổi", GITHUB_CHANGELOG]]],
   ];
   return (
     <footer className="relative mt-[76px] border-t border-line bg-bg2 text-ink">

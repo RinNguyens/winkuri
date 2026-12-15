@@ -1,6 +1,7 @@
 // Nội dung trang Premium, lấy đúng theo artboard "Premium" trên canvas.
 // Giá và quyền lợi là số tạm, chưa chốt: đổi ở PRICES là cả trang đổi theo.
 import { face } from "@/lib/faces";
+import { GITHUB } from "@/lib/links";
 import type { Pair } from "../people/shared/ui";
 
 export type Currency = "VND" | "USD";
@@ -19,7 +20,7 @@ export const ON_SALE = CHECKOUT.year !== null || CHECKOUT.life !== null;
 export const POLICY_FINAL = false;
 
 /** Nơi theo dõi ngày mở bán khi chưa có thanh toán. */
-export const FOLLOW_URL = "https://github.com";
+export const FOLLOW_URL = GITHUB;
 
 export const IMG = {
   hero: face("/_blob/90e14b3cdfc7ad07c99a7bb6d4e8444c"),
