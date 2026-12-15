@@ -7,7 +7,7 @@ import { ByLang } from "./by-lang";
 export const metadata = { title: "404" };
 
 // Trang 404 gọn, không header/footer: Next gửi kèm not-found với mọi trang trong [lang], nên giữ nó thật nhẹ.
-// not-found không nhận params: dựng sẵn cả hai bản, phía trình duyệt chọn theo /en hay không.
+// not-found không nhận params: dựng sẵn cả hai bản, phía trình duyệt chọn theo /vi hay không.
 function NotFoundView({ lang }: { lang: Lang }) {
   const t = makeT(lang);
   return (

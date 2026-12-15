@@ -1,6 +1,6 @@
 import EN from "./en.json";
 
-export const LANGS = ["vi", "en"] as const;
+export const LANGS = ["en", "vi"] as const;
 export type Lang = (typeof LANGS)[number];
 export const hasLang = (l: string): l is Lang => (LANGS as readonly string[]).includes(l);
 
@@ -42,17 +42,17 @@ export type Route = "home" | "library" | "people" | "anime" | "chibi" | "styles"
 export const ROUTES: Record<Route, string> = {
   home: "/", library: "/library", people: "/people", anime: "/anime", chibi: "/chibi", styles: "/styles", docs: "/docs", system: "/system", premium: "/premium",
 };
-/** Đường dẫn của một trang ở một ngôn ngữ: tiếng Việt không có tiền tố, tiếng Anh nằm dưới /en. */
+/** Đường dẫn của một trang ở một ngôn ngữ: tiếng Anh (mặc định) không có tiền tố, tiếng Việt nằm dưới /vi. */
 export function href(lang: Lang, route: Route, hash = ""): string {
   const p = ROUTES[route];
-  const base = lang === "vi" ? p : p === "/" ? "/en" : `/en${p}`;
+  const base = lang === "en" ? p : p === "/" ? "/vi" : `/vi${p}`;
   return base + hash;
 }
 
 /** Canonical và hreflang của một trang: mỗi trang trỏ tới chính nó ở hai ngôn ngữ (không phải trang chủ). */
 export function alternatesFor(lang: string, route: Route) {
   return {
-    canonical: href(lang === "en" ? "en" : "vi", route),
-    languages: { vi: href("vi", route), en: href("en", route), "x-default": href("vi", route) },
+    canonical: href(lang === "vi" ? "vi" : "en", route),
+    languages: { vi: href("vi", route), en: href("en", route), "x-default": href("en", route) },
   };
 }

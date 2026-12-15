@@ -6,7 +6,7 @@ import type { Lang } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { PRICES, type Currency } from "./data";
 
-const Ctx = createContext<{ cur: Currency; setCur: (c: Currency) => void; lang: Lang }>({ cur: "VND", setCur: () => {}, lang: "vi" });
+const Ctx = createContext<{ cur: Currency; setCur: (c: Currency) => void; lang: Lang }>({ cur: "USD", setCur: () => {}, lang: "en" });
 
 /** Bọc cả trang: tiếng Việt mặc định xem giá bằng VND, tiếng Anh bằng USD. */
 export function CurrencyProvider({ lang, children }: { lang: Lang; children: React.ReactNode }) {
