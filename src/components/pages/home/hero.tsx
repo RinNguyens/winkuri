@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { NpmPill } from "@/components/site/npm-pill";
+import { play, syllables } from "@/lib/sfx";
 import type { Face, InitBody } from "./data";
 
 /** Chữ của hero, đã dịch ở phía máy chủ. */
@@ -125,8 +126,10 @@ export function Hero({ L, init, pool, hello, says, chat, svg }: {
     E.W = r.width; E.F = r.height - 6;
   }, [E]);
 
-  const speak = useCallback((id: number, text: string, ms: number) => {
+  const speak = useCallback((id: number, text: string, ms: number, vol = 1) => {
     E.say = { id, text };
+    const o = E.sim.get(id);
+    play("babble", { n: syllables(text), vol, pitch: o ? 44 / o.r : 1 });
     setSayState(E.say);
     clearTimeout(E.sayT || undefined);
     E.sayT = setTimeout(() => { E.say = null; setSayState(null); }, ms);
@@ -166,7 +169,7 @@ export function Hero({ L, init, pool, hello, says, chat, svg }: {
               const tx = -ny, ty = nx, vt = rvx * tx + rvy * ty, jt = -vt * 0.08 / (1 / ma + 1 / mb);
               a.vx -= jt * tx / ma; a.vy -= jt * ty / ma; b.vx += jt * tx / mb; b.vy += jt * ty / mb;
               a.va += vt * 0.0006; b.va -= vt * 0.0006;
-              if (vn < -700) { a.sq = Math.max(a.sq, 0.5); b.sq = Math.max(b.sq, 0.5); }
+              if (vn < -700) { a.sq = Math.max(a.sq, 0.5); b.sq = Math.max(b.sq, 0.5); play("bump", { vol: Math.min(0.7, -vn / 3000), pitch: 46 / Math.max(a.r, b.r) }); }
             }
           }
         }
@@ -178,7 +181,7 @@ export function Hero({ L, init, pool, hello, says, chat, svg }: {
         if (o.y > F - o.r) {
           o.y = F - o.r;
           if (o.vy > 0) {
-            if (o.vy > 600) o.sq = Math.min(1, Math.max(o.sq, o.vy / 2600));
+            if (o.vy > 600) { o.sq = Math.min(1, Math.max(o.sq, o.vy / 2600)); play("bump", { vol: Math.min(1, o.vy / 2400), pitch: 40 / o.r }); }
             o.vy *= -0.28;
             if (Math.abs(o.vy) < 40) o.vy = 0;
           }
@@ -234,6 +237,7 @@ export function Hero({ L, init, pool, hello, says, chat, svg }: {
       const sp = 700 + Math.random() * 380;
       add.push(makeBody(x + Math.cos(ang) * spread, y, Math.cos(ang) * sp, Math.sin(ang) * sp));
     }
+    add.forEach((b, k) => setTimeout(() => play("pop", { vol: 0.8, pitch: 0.9 + k * 0.08 }), k * 40));
     let list = E.bodies.concat(add);
     const live = list.filter((b) => { const s = E.sim.get(b.id); return s && !s.die; });
     let extra = live.length - maxLive(E.W || 1440);
@@ -255,6 +259,7 @@ export function Hero({ L, init, pool, hello, says, chat, svg }: {
     const o = E.sim.get(id);
     if (!o) return;
     o.sq = 1; o.vy -= 420; o.va += (Math.random() - 0.5) * 2 * SPIN_KICK;
+    play("boing", { pitch: 44 / o.r });
     spawnAt(o.x, o.y - o.r * 0.5, o.r * 0.4, id);
     speak(id, rnd(says), 1400);
   }, [E, spawnAt, speak, says]);
@@ -362,7 +367,7 @@ export function Hero({ L, init, pool, hello, says, chat, svg }: {
       // Thỉnh thoảng một mặt đang nằm yên buột miệng nói một câu.
       if (t > nextChat && !E.say) {
         const live = E.bodies.filter((b) => { const s = E.sim.get(b.id); return s && !s.die && Math.abs(s.vy) < 5; });
-        if (live.length) speak(rnd(live).id, rnd(chat), 1800);
+        if (live.length) speak(rnd(live).id, rnd(chat), 1800, 0.55);
         nextChat = t + 3800 + Math.random() * 3200;
       }
       raf = requestAnimationFrame(tick);
@@ -396,6 +401,7 @@ export function Hero({ L, init, pool, hello, says, chat, svg }: {
               key={b.id}
               type="button"
               className="hm-body"
+              data-sfx="none"
               tabIndex={-1}
               ref={refFor(b.id)}
               onClick={() => spawnFrom(b.id)}
@@ -423,6 +429,7 @@ export function Hero({ L, init, pool, hello, says, chat, svg }: {
             ref={faceRef}
             type="button"
             onClick={() => swapHead(true)}
+            data-sfx="sparkle"
             aria-label={`${hf ? hf.name : L.faceName}. ${L.faceSwap}`}
             data-show={hfShow || undefined}
             className="hm-head pointer-events-auto relative mx-1 inline-block size-[1.3333em] cursor-pointer border-0 bg-transparent p-0 align-[-0.2564em]"
@@ -451,9 +458,9 @@ export function Hero({ L, init, pool, hello, says, chat, svg }: {
         <div className="mt-[26px] flex flex-wrap items-center justify-center gap-2.5 text-[13px] font-bold text-ink2">
           <span className="inline-flex items-center gap-2">{HAND}{L.hint}</span>
           <span aria-live="polite" className="font-mono text-xs font-medium">{L.count.replace("{n}", String(bodies.length))}</span>
-          <button type="button" onClick={more} className={btn}>{L.more}</button>
-          <button type="button" onClick={shuffle} className={btn}>{L.shuffle}</button>
-          <button type="button" onClick={redrop} className={btn}>{L.redrop}</button>
+          <button type="button" data-sfx="none" onClick={more} className={btn}>{L.more}</button>
+          <button type="button" data-sfx="whoosh" onClick={shuffle} className={btn}>{L.shuffle}</button>
+          <button type="button" data-sfx="drop" onClick={redrop} className={btn}>{L.redrop}</button>
         </div>
       </div>
       <noscript><style>{".hm-hero .hm-body{visibility:visible!important}"}</style></noscript>

@@ -14,6 +14,7 @@ export function NpmPill({ label, className }: { label: string; className?: strin
       <button
         type="button"
         aria-label={label}
+        data-sfx="ding"
         onClick={() => {
           navigator.clipboard?.writeText("npm i winkuri").catch(() => {});
           setDone(true);

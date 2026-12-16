@@ -2,6 +2,7 @@
 import { useId, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { play } from "@/lib/sfx";
 
 /** Mẩu mã có tô màu: chuỗi thường (màu chữ) hoặc [loại, chữ]. k từ khoá, s chuỗi, c chú thích, a thẻ/số, i chữ thường. */
 export type Tok = string | ["k" | "s" | "c" | "a" | "i", string];
@@ -37,9 +38,10 @@ export function CopyButton({ text, label, className }: { text: () => string; lab
     <button
       type="button"
       aria-label={label}
+      data-sfx="none"
       onClick={() => {
         const s = text();
-        const ok = () => { setDone(true); clearTimeout(timer.current); timer.current = setTimeout(() => setDone(false), 1400); };
+        const ok = () => { play("ding"); setDone(true); clearTimeout(timer.current); timer.current = setTimeout(() => setDone(false), 1400); };
         if (navigator.clipboard?.writeText) navigator.clipboard.writeText(s).then(ok, () => {});
         else {
           // trình duyệt cũ / không phải https: chép bằng ô nhập tạm

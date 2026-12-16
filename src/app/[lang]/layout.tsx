@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/site/theme";
+import { SoundFx } from "@/components/site/sound";
 import { hasLang, LANGS } from "@/i18n";
 import "../globals.css";
 
@@ -79,7 +80,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html lang={lang} suppressHydrationWarning className={`${FONT_VARS} antialiased`}>
       <body className="min-h-dvh bg-background font-sans text-ink">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>{children}<SoundFx /></ThemeProvider>
       </body>
     </html>
   );

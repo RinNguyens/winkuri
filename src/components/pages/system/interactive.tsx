@@ -20,7 +20,7 @@ export function Swatches({ items, copied }: { items: Swatch[]; copied: string })
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
       {items.map((s, i) => (
-        <button key={s.k} type="button" className="ds-sw" onClick={() => copy(i)} aria-label={s.aria}>
+        <button key={s.k} type="button" className="ds-sw" data-sfx="ding" onClick={() => copy(i)} aria-label={s.aria}>
           <span className="relative block h-24 shadow-[inset_0_-1px_0_var(--w-line)]" style={{ background: `var(${s.v})` }}>
             {s.ratio && (
               <span className="absolute top-2.5 right-2.5 inline-flex h-6 items-center rounded-full bg-surf px-[9px] text-[11.5px] font-extrabold text-ink shadow-line">

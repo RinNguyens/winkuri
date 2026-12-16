@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Check, Copy, Download, Link2, Search } from "lucide-react";
 import { makeZip } from "./zip";
+import { play } from "@/lib/sfx";
 import "./library.css";
 
 export type Card = { k: string; src: string; g: string; name: string; sub: string[]; code: string; ex?: string; quirk?: string; bars?: [string, number][] };
@@ -24,6 +25,7 @@ const seed = (s: string) => {
 const slug = (s: string) => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "winkuri";
 
 function save(blob: Blob, name: string) {
+  play("save");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = name;
@@ -95,7 +97,7 @@ export function LibraryView({ L, items, sets, groups, stickers, empty }: {
     // Màn hẹp: bảng chi tiết nằm trên lưới, kéo lên cho thấy.
     if (window.matchMedia("(max-width: 1023px)").matches) panelRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   };
-  const copy = (text: string, done: () => void) => { navigator.clipboard?.writeText(text).then(done, () => {}); };
+  const copy = (text: string, done: () => void) => { navigator.clipboard?.writeText(text).then(() => { play("ding"); done(); }, () => {}); };
   const zipSet = async () => {
     const files = await Promise.all(set.faces.map(async (f) => ({ name: `${slug(f.label)}.svg`, data: new Uint8Array(await (await fetch(f.src)).arrayBuffer()) })));
     save(makeZip(files), `winkuri-${slug(set.name)}.zip`);
@@ -253,6 +255,7 @@ export function LibraryView({ L, items, sets, groups, stickers, empty }: {
               <button
                 type="button"
                 aria-label={L.copyCode}
+                data-sfx="none"
                 onClick={() => copy(snippet, flashCode)}
                 className="grid size-[34px] flex-none place-items-center rounded-[10px] bg-surf text-ink2 shadow-line hover:text-ink"
               >
@@ -260,11 +263,11 @@ export function LibraryView({ L, items, sets, groups, stickers, empty }: {
               </button>
             </div>
             <div className="mt-2.5 flex gap-2">
-              <button type="button" className={sbtn} onClick={async () => save(await (await fetch(s.src)).blob(), `${slug(s.name)}.svg`)}>
+              <button type="button" data-sfx="none" className={sbtn} onClick={async () => save(await (await fetch(s.src)).blob(), `${slug(s.name)}.svg`)}>
                 <Download className="size-[15px]" aria-hidden="true" />SVG
               </button>
-              <button type="button" className={sbtn} onClick={() => savePng(s.src, `${slug(s.name)}.png`)}>PNG</button>
-              <button type="button" className={sbtn} aria-label={L.copyLink} onClick={() => copy(new URL(s.src, location.href).href, flashLink)}>
+              <button type="button" data-sfx="none" className={sbtn} onClick={() => savePng(s.src, `${slug(s.name)}.png`)}>PNG</button>
+              <button type="button" data-sfx="none" className={sbtn} aria-label={L.copyLink} onClick={() => copy(new URL(s.src, location.href).href, flashLink)}>
                 {linkOk ? <Check className="size-[15px]" aria-hidden="true" /> : <Link2 className="size-[15px]" aria-hidden="true" />}
               </button>
             </div>
@@ -295,7 +298,7 @@ export function LibraryView({ L, items, sets, groups, stickers, empty }: {
               <h2 className="mt-2.5 mb-0 font-display text-[clamp(34px,5vw,48px)] leading-[1.05] font-extrabold tracking-[-0.03em] text-ink">{L.setsTitle}</h2>
               <p className="mt-3 mb-0 max-w-[560px] text-[16.5px] leading-[1.6] font-semibold text-ink2">{L.setsLead}</p>
             </div>
-            <button type="button" onClick={zipSet} className="inline-flex h-[46px] items-center gap-2 rounded-full bg-btn px-5 text-[14.5px] font-extrabold text-btn-ink">
+            <button type="button" data-sfx="none" onClick={zipSet} className="inline-flex h-[46px] items-center gap-2 rounded-full bg-btn px-5 text-[14.5px] font-extrabold text-btn-ink">
               <Download className="size-[15px]" aria-hidden="true" />{L.zip.replace("{{setName}}", set.name)}
             </button>
           </div>

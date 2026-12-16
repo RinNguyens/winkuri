@@ -5,6 +5,7 @@ import { GITHUB } from "@/lib/links";
 import { cn } from "@/lib/utils";
 import { GithubIcon, Logo, SparkleIcon } from "./icons";
 import { ThemeToggle } from "./theme";
+import { SoundToggle } from "./sound";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 export const NAV: [string, Route][] = [
@@ -59,6 +60,7 @@ export function Header({ lang, active }: { lang: Lang; active: Route }) {
         >
           <GithubIcon />GitHub
         </a>
+        <SoundToggle labels={{ mute: t("Tắt âm thanh", "Mute sounds"), unmute: t("Bật âm thanh", "Turn sounds on") }} />
         <ThemeToggle labels={{ toDark: t("Chuyển sang giao diện tối"), toLight: t("Chuyển sang giao diện sáng") }} />
         <DropdownMenu>
           <DropdownMenuTrigger

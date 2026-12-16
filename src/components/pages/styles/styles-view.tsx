@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { makeZip } from "../library/zip";
+import { play } from "@/lib/sfx";
 import "./styles.css";
 
 export type PackView = {
@@ -64,6 +65,7 @@ export function StylesView({ L, names, hero, packs, note }: {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(makeZip(files));
     a.download = `winkuri-${Q.id}.zip`;
+    play("save");
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
@@ -180,7 +182,7 @@ export function StylesView({ L, names, hero, packs, note }: {
             <code className="mt-1.5 self-start rounded-xl bg-code px-[13px] py-[9px] font-mono text-[13px] font-medium text-ink shadow-line">
               pack=&quot;<span className="text-brand-text">{Q.id}</span>&quot;
             </code>
-            <button type="button" onClick={zipPack} className="inline-flex h-11 items-center gap-2 self-start rounded-full bg-btn px-[18px] text-sm font-extrabold text-btn-ink">
+            <button type="button" data-sfx="none" onClick={zipPack} className="inline-flex h-11 items-center gap-2 self-start rounded-full bg-btn px-[18px] text-sm font-extrabold text-btn-ink">
               <Download className="size-[15px]" aria-hidden="true" />{L.download}
             </button>
           </div>

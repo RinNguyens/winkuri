@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { Ev } from "./data";
+import { play } from "@/lib/sfx";
 
 export type ReactText = {
   eyebrow: string; title: string; lede: string; group: string; random: string; justNow: string; foot: string;
@@ -41,8 +42,10 @@ export function Reactions({ L, evs }: { L: ReactText; evs: Ev[] }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
   const reduceRef = useRef(false);
+  // Lần đổi tình huống này do người xem bấm (to) hay tự chạy (nhỏ, và chỉ khi khung đang trong màn hình).
+  const byUser = useRef(false);
 
-  const pickEv = (i: number) => { setAuto(false); setEv(i); setPop((p) => p + 1); };
+  const pickEv = (i: number) => { byUser.current = true; setAuto(false); setEv(i); setPop((p) => p + 1); };
   const evRand = () => {
     let i = ev;
     while (i === ev) i = Math.floor(Math.random() * evs.length);
@@ -72,6 +75,15 @@ export function Reactions({ L, evs }: { L: ReactText; evs: Ev[] }) {
     const r1 = requestAnimationFrame(() => { r2 = requestAnimationFrame(() => {
       const st = stageRef.current;
       if (!st || !st.animate) return;
+      // Tiếng: thông báo "ting tong", rồi mỗi bong bóng bật ra một tiếng "póc" đúng nhịp hoạt cảnh.
+      const user = byUser.current;
+      byUser.current = false;
+      const r = st.getBoundingClientRect();
+      if (user || (r.bottom > 0 && r.top < innerHeight)) {
+        const v = user ? 1 : 0.45;
+        play("notify", { vol: v });
+        st.querySelectorAll(".hm-rx-say").forEach((_, k) => setTimeout(() => play("pop", { vol: v * 0.7, pitch: 1 + k * 0.1 }), 160 + k * 90 + 180));
+      }
       // Giảm chuyển động: không nảy, không bật, không trượt; bong bóng và thông báo mới chỉ mờ dần hiện ra.
       if (reduceRef.current) {
         st.querySelectorAll<HTMLElement>(".hm-rx-say, .hm-rx-note").forEach((el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" }));
@@ -97,9 +109,9 @@ export function Reactions({ L, evs }: { L: ReactText; evs: Ev[] }) {
         </div>
         <div role="group" aria-label={L.group} className="mx-auto mt-9 flex max-w-[880px] flex-wrap justify-center gap-2">
           {evs.map((e, i) => (
-            <button key={i} type="button" className="hm-chip" onClick={() => pickEv(i)} aria-pressed={i === ev}>{ICONS[i]}{e.chip}</button>
+            <button key={i} type="button" data-sfx="none" className="hm-chip" onClick={() => pickEv(i)} aria-pressed={i === ev}>{ICONS[i]}{e.chip}</button>
           ))}
-          <button type="button" className="hm-chip hm-shuf" onClick={evRand}>{SHUF}{L.random}</button>
+          <button type="button" data-sfx="none" className="hm-chip hm-shuf" onClick={evRand}>{SHUF}{L.random}</button>
         </div>
         {/* Năm ô: điện thoại 2 cột (ô cuối nằm giữa), máy tính bảng 3 + 2 ở giữa, màn rộng 5 cột. */}
         <div ref={stageRef} className="relative mt-[30px] overflow-hidden rounded-[36px] bg-surf px-4 pt-[34px] pb-11 shadow-[var(--w-shadow),0_0_0_1px_var(--w-line)] sm:px-8">
